@@ -1,0 +1,21 @@
+#Oyun dosyaları (telifli, yüklenmez)
+data/raw/
+
+#Python'ın ürettiği dosyalar
+__pycache__/
+*.pyc
+
+#Sanal ortam
+.venv/
+
+#Gizli bilgiler (API anahtarları)
+.env
+
+#PyCharm ayarları
+.idea/
+
+#macOS
+.DS_Store
+
+#Eğitilmiş modeller (büyük dosyalar)
+/models/
