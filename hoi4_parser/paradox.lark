@@ -1,0 +1,15 @@
+start: pair*
+
+pair: WORD "=" value
+
+?value: WORD
+      | SIGNED_NUMBER
+      | block
+
+block: "{" pair* "}"
+
+WORD: /[A-Za-z_][A-Za-z0-9_]*/
+
+%import common.SIGNED_NUMBER
+%import common.WS
+%ignore WS
