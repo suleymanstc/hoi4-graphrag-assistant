@@ -12,3 +12,16 @@ class ParadoxTransformer(Transformer):
 
     def ESCAPED_STRING(self, token):
         return token[1:-1]
+
+    def OP(self, token):
+        return str(token)
+
+    def pair(self, children):
+        key, op, value = children
+        return {"key": key, "op": op, "value": value}
+
+    def block(self, children):
+        return list(children)
+
+    def start(self, children):
+        return list(children)
