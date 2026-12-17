@@ -1,6 +1,6 @@
 start: pair*
 
-pair: key "=" value
+pair: key OP value
 
 ?key: WORD
     | SIGNED_NUMBER
@@ -12,9 +12,9 @@ pair: key "=" value
 
 block: "{" pair* "}"
 
+OP: "=" | "<" | ">"
 WORD: /[A-Za-z_][A-Za-z0-9_]*/
 COMMENT: /#[^\n]*/
-
 
 %import common.SIGNED_NUMBER
 %import common.WS
