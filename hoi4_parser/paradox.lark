@@ -10,7 +10,7 @@ pair: key OP value
       | block
       | ESCAPED_STRING
 
-block: "{" pair* "}"
+block: "{" (pair | value)* "}"
 
 OP: "=" | "<" | ">"
 WORD: /[A-Za-z_][A-Za-z0-9_]*/

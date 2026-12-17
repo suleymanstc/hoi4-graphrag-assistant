@@ -6,3 +6,5 @@ cost = 10 # bu da satir sonu yorumu
 16 = { CONTROLLER = { tag = ROOT } }
 has_dlc = "Death or Dishonor"
 size > 1
+search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+mutually_exclusive = { }
