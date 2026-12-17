@@ -9,7 +9,9 @@ pair: WORD "=" value
 block: "{" pair* "}"
 
 WORD: /[A-Za-z_][A-Za-z0-9_]*/
+COMMENT: /#[^\n]*/
 
 %import common.SIGNED_NUMBER
 %import common.WS
 %ignore WS
+%ignore COMMENT
