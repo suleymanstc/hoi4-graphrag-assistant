@@ -1,4 +1,5 @@
 from lark import Lark   #lark kütüphanesini çağırdık
+import json
 
 from hoi4_parser.transformer import ParadoxTransformer
 
@@ -14,5 +15,7 @@ with open("samples/mini.txt", encoding="utf-8-sig") as f:
 tree = parser.parse(text)#tree = parser.parse(text): metni parse edip bir ağaç döndürüyor.
 # Metin dilbilgisine uymazsa burada hata fırlatır.
 
-print(ParadoxTransformer().transform(tree)) #txt dosyasını ağaç şeklinde yazdırır
-# ardından python nesnesine çevirir
+data = ParadoxTransformer().transform(tree) #dönüşmüş python verisini çevirir
+print(data)
+with open("data/processed/mini.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
