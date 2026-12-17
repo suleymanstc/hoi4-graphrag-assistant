@@ -4,3 +4,4 @@ offset = { x = 0 y = -5 }
 # bu satirin tamami yorum
 cost = 10 # bu da satir sonu yorumu
 16 = { CONTROLLER = { tag = ROOT } }
+has_dlc = "Death or Dishonor"

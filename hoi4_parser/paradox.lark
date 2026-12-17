@@ -8,13 +8,17 @@ pair: key "=" value
 ?value: WORD
       | SIGNED_NUMBER
       | block
+      | ESCAPED_STRING
 
 block: "{" pair* "}"
 
 WORD: /[A-Za-z_][A-Za-z0-9_]*/
 COMMENT: /#[^\n]*/
 
+
 %import common.SIGNED_NUMBER
 %import common.WS
+%import common.ESCAPED_STRING
+
 %ignore WS
 %ignore COMMENT
