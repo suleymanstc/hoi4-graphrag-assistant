@@ -13,7 +13,7 @@ pair: key OP value
 block: "{" (pair | value)* "}"
 
 OP: "=" | "<" | ">"
-WORD: /[A-Za-z_][A-Za-z0-9_]*/
+WORD: /[A-Za-z_][.A-Za-z0-9_]*/
 COMMENT: /#[^\n]*/
 
 %import common.SIGNED_NUMBER
