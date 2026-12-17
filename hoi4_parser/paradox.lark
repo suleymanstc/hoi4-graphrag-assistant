@@ -1,6 +1,9 @@
 start: pair*
 
-pair: WORD "=" value
+pair: key "=" value
+
+?key: WORD
+    | SIGNED_NUMBER
 
 ?value: WORD
       | SIGNED_NUMBER
