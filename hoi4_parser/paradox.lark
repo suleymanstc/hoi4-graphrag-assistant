@@ -5,11 +5,11 @@ start: (pair | "}")*
 pair: key OP value
 
 ?key: WORD
-    | SIGNED_NUMBER
+    | NUMBER
     | ESCAPED_STRING
 
 ?value: WORD
-      | SIGNED_NUMBER
+      | NUMBER
       | block
       | ESCAPED_STRING
       | DYNAMIC
@@ -17,11 +17,11 @@ pair: key OP value
 block: "{" (pair | value)* "}"
 
 OP: "=" | "<" | ">"
-WORD: /[@A-Za-z_][\w.:@|^-]*/
+NUMBER: /[+-]?\d+(\.\d+)?(?![\w.:@|^-])/
+WORD: /(?!\d+(\.\d+)?(?![\w.:@|^-]))[@\w][\w.:@|^-]*/
 DYNAMIC: /\[[^\]]+\]/
 COMMENT: /#[^\n]*/
 
-%import common.SIGNED_NUMBER
 %import common.WS
 %import common.ESCAPED_STRING
 
