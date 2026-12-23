@@ -1,5 +1,6 @@
 from pathlib import Path
 from lark import Lark
+import json
 
 from hoi4_parser.transformer import ParadoxTransformer
 
@@ -11,6 +12,9 @@ parser = Lark(grammar)
 folder = Path("data/raw/hoi4/common/national_focus")
 files = sorted(folder.glob("*.txt"))
 
+out_dir = Path("data/processed/national_focus")
+out_dir.mkdir(parents=True, exist_ok=True)
+
 ok = 0
 failed = []
 
@@ -21,6 +25,9 @@ for path in files:
             text = f.read()
         tree = parser.parse(text)
         data = ParadoxTransformer().transform(tree)
+        cikti = out_dir / (path.stem + ".json")
+        with open(cikti, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
         ok += 1
     except Exception as e:
         failed.append((path.name, e))
