@@ -1,21 +1,24 @@
 #dilbilgisi
 
-start: pair*
+start: (pair | "}")*
 
 pair: key OP value
 
 ?key: WORD
     | SIGNED_NUMBER
+    | ESCAPED_STRING
 
 ?value: WORD
       | SIGNED_NUMBER
       | block
       | ESCAPED_STRING
+      | DYNAMIC
 
 block: "{" (pair | value)* "}"
 
 OP: "=" | "<" | ">"
-WORD: /[A-Za-z_][.A-Za-z0-9_]*/
+WORD: /[@A-Za-z_][\w.:@|^-]*/
+DYNAMIC: /\[[^\]]+\]/
 COMMENT: /#[^\n]*/
 
 %import common.SIGNED_NUMBER

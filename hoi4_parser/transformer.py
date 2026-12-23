@@ -16,6 +16,9 @@ class ParadoxTransformer(Transformer):
     def OP(self, token):
         return str(token)
 
+    def DYNAMIC(self, token):
+        return str(token)
+
     def pair(self, children):
         key, op, value = children
         return {"key": key, "op": op, "value": value}
