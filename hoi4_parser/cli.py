@@ -1,9 +1,7 @@
 from pathlib import Path
-from lark import Lark
 import json
 import argparse
-
-from hoi4_parser.transformer import ParadoxTransformer
+from hoi4_parser.parse import parse_text
 
 def count_mixed(v):
     if isinstance(v, list):
@@ -25,10 +23,6 @@ def main():
     args = arg_parser.parse_args()
     print("Oyun klasörü:", args.game_dir)
 
-    with open(Path(__file__).parent / "paradox.lark", encoding="utf-8") as f:
-        grammar = f.read()
-    parser = Lark(grammar)
-
     folder = Path(args.game_dir) / "common" / "national_focus"
     if not folder.is_dir():
         print("Klasör bulunamadı:", folder)
@@ -48,8 +42,7 @@ def main():
         try:
             with open(path, encoding="utf-8-sig") as f:
                 text = f.read()
-            tree = parser.parse(text)
-            data = ParadoxTransformer().transform(tree)
+            data = parse_text(text)
 
             m = count_mixed(data)
             if m > 0:

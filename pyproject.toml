@@ -16,3 +16,6 @@ packages = ["hoi4_parser"]
 
 [tool.setuptools.package-data]
 hoi4_parser = ["*.lark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
